@@ -1,0 +1,39 @@
+# C# Beginner Starter (Web API, WPF, Benchmark)
+
+Requirements:
+- .NET 8+ SDK
+- Visual Studio 2022+ (for WPF) or VS Code
+- Optional: BenchmarkDotNet displays results in console
+
+Suggested steps:
+1. Create solution:
+   dotnet new sln -n BeginnerSolution
+
+2. Add Web API:
+   mkdir WebApi
+   (create file WebApi/Program.cs from this repo)
+   dotnet new web -o WebApi --no-https
+   dotnet sln add WebApi/WebApi.csproj
+
+3. Add WPF app:
+   mkdir DesktopWpf
+   dotnet new wpf -o DesktopWpf
+   (replace DesktopWpf/MainWindow.xaml and MainWindow.xaml.cs with files here)
+   dotnet sln add DesktopWpf/DesktopWpf.csproj
+
+4. Add Benchmark project:
+   mkdir PerfBench
+   dotnet new console -o PerfBench
+   dotnet add PerfBench/PerfBench.csproj package BenchmarkDotNet
+   (replace PerfBench/Program.cs with file here)
+   dotnet sln add PerfBench/PerfBench.csproj
+
+5. Run:
+   - Web API: cd WebApi && dotnet run
+   - WPF: open DesktopWpf in Visual Studio and run (or dotnet run in DesktopWpf)
+   - Benchmarks: cd PerfBench && dotnet run -c Release
+
+Helpful tips:
+- Use Postman or curl to call the Web API.
+- Use Visual Studio to debug WPF and inspect bindings.
+- Host web API and call it from the desktop app using HttpClient.
